@@ -147,7 +147,7 @@
 
     teardownGame();
     const imageUrl = Levels.getImageForLevel(category, levelNumber);
-    const gridSize = getGridSizeForLevel(levelNumber);
+    const gridSize = Levels.getGridSizeForSlot(category, levelNumber);
 
     state.game = new PuzzleGame({
       imageUrl,

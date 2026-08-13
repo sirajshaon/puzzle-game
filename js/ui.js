@@ -60,7 +60,8 @@ const UI = (() => {
     if (progress.completed.length >= total) { card.hidden = true; return; } // fully done
 
     const resumeLevel = Math.min(progress.highestUnlocked, total);
-    document.getElementById('continue-name').textContent = `${category.name} · Level ${resumeLevel}`;
+    const displayNum = Levels.getDisplayNumberForSlot(category, resumeLevel);
+    document.getElementById('continue-name').textContent = `${category.name} · Level ${displayNum}`;
     card.hidden = false;
     card.dataset.categoryId = category.id;
     card.dataset.level = String(resumeLevel);
@@ -91,9 +92,10 @@ const UI = (() => {
 
   function renderLevels(container, category) {
     container.innerHTML = '';
-    const levelNumbers = Levels.getLevelNumbers(category);
+    const entries = Levels.getLevelEntries(category);
 
-    levelNumbers.forEach((levelNumber) => {
+    entries.forEach((entry) => {
+      const levelNumber = entry.slot; // used for unlock/progress logic
       const unlocked = ProgressStore.isLevelUnlocked(category.id, levelNumber);
       const completed = ProgressStore.isLevelCompleted(category.id, levelNumber);
       const progress = ProgressStore.getCategoryProgress(category.id);
@@ -108,8 +110,8 @@ const UI = (() => {
       btn.setAttribute('data-level', String(levelNumber));
 
       const icon = completed ? '✓' : unlocked ? '' : '🔒';
-      btn.innerHTML = `<span class="level-icon">${icon}</span><span class="level-num">${levelNumber}</span>`;
-      btn.setAttribute('aria-label', `Level ${levelNumber}${completed ? ', completed' : unlocked ? ', unlocked' : ', locked'}`);
+      btn.innerHTML = `<span class="level-icon">${icon}</span><span class="level-num">${entry.num}</span>`;
+      btn.setAttribute('aria-label', `Level ${entry.num}${completed ? ', completed' : unlocked ? ', unlocked' : ', locked'}`);
       container.appendChild(btn);
     });
   }

@@ -19,11 +19,22 @@ puzzle-game/
 ## 2. Adding your own images
 
 - Put images inside `images/<CategoryName>/`.
-- Name them `01.webp`, `02.webp`, `03.webp`, ... in the order you want them
-  to appear as levels. `.jpg`, `.jpeg`, and `.png` also work — `.webp` is
-  recommended for smaller file sizes.
-- A category with 5 images automatically has exactly 5 levels — you never
-  need placeholder images for missing levels.
+- Name them with a number, e.g. `01.webp`, `02.webp`, `03.webp` ...
+  `.jpg`, `.jpeg`, and `.png` also work — `.webp` is recommended for
+  smaller file sizes.
+- **The number in the filename is what matters, not where you list it in
+  `categories.json`.** The game reads the number out of each filename,
+  sorts the images by that number, and unlocks them in that order.
+- **You don't need every number 1–10 to exist.** A category can use
+  `01`, `04`, `06` — the game unlocks them in that order (01 first, then
+  04, then 06) without requiring the missing numbers in between.
+- **The number also sets difficulty.** Grid size scales with the number
+  in the filename (roughly 3×3 at low numbers up to 12×12 at higher
+  ones) — so a category with only one image named `06.jpg` still gets
+  the harder difficulty implied by "6", even though it's the only (and
+  therefore first-unlocked) puzzle in that category.
+- A category with 5 images has exactly 5 levels — you never need
+  placeholder images for missing levels.
 - Any aspect ratio is fine (square, landscape, portrait). The puzzle board
   always matches your image's original shape — nothing is cropped, stretched,
   or forced into a square.
