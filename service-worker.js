@@ -11,7 +11,7 @@
  * without needing to touch this file.
  * -----------------------------------------------------------------------
  */
-const CACHE_VERSION = 'puzzle-quest-v4';
+const CACHE_VERSION = 'puzzle-quest-v5';
 const SHELL_CACHE = `${CACHE_VERSION}-shell`;
 const RUNTIME_CACHE = `${CACHE_VERSION}-runtime`;
 

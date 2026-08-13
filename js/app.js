@@ -32,6 +32,11 @@
   };
 
   async function init() {
+    // Register the service worker immediately, independent of whether the
+    // puzzle data below loads successfully — a broken/missing
+    // categories.json should never prevent PWA install/offline support.
+    registerServiceWorker();
+
     try {
       const res = await fetch(CONFIG.DATA_URL);
       if (!res.ok) throw new Error(`HTTP ${res.status}`);
@@ -46,7 +51,6 @@
 
     UI.renderHome(state.categories);
     bindNav();
-    registerServiceWorker();
   }
 
   // ---------------------------------------------------------------------
