@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+<title>Puzzle Quest</title>
+<meta name="description" content="A relaxing image jigsaw puzzle game">
+<meta name="theme-color" content="#12141c">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Inter:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- Shared jigsaw-piece shape, reused for hero art + category thumbnails -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <clipPath id="piece-clip" clipPathUnits="objectBoundingBox">
+      <path d="M 0.1 0.1 L 0.35 0.1 C 0.4 0.02 0.45 0 0.5 0 C 0.55 0 0.6 0.02 0.65 0.1
+               L 0.9 0.1 L 0.9 0.35 C 0.98 0.4 1 0.45 1 0.5 C 1 0.55 0.98 0.6 0.9 0.65
+               L 0.9 0.9 L 0.65 0.9 C 0.6 0.82 0.55 0.8 0.5 0.8 C 0.45 0.8 0.4 0.82 0.35 0.9
+               L 0.1 0.9 L 0.1 0.65 C 0.02 0.6 0 0.55 0 0.5 C 0 0.45 0.02 0.4 0.1 0.35 Z" />
+    </clipPath>
+  </defs>
+</svg>
+
+<div id="app">
+
+  <!-- HOME / CATEGORY SCREEN -->
+  <section id="screen-categories" class="screen active">
+    <div class="home-scroll">
+      <div class="hero">
+        <div class="hero-eyebrow">🧩 Puzzle Quest</div>
+        <h1 class="hero-title">Piece together<br><span>something new.</span></h1>
+        <p class="hero-tagline">Pick a photo. Watch it scatter. Bring it back together.</p>
+
+        <div class="mosaic" aria-hidden="true">
+          <span class="mosaic-piece mp-1"></span>
+          <span class="mosaic-piece mp-2"></span>
+          <span class="mosaic-piece mp-3"></span>
+          <span class="mosaic-piece mp-4"></span>
+        </div>
+
+        <button id="continue-card" class="continue-card" hidden>
+          <div class="continue-text">
+            <span class="continue-label">Continue playing</span>
+            <span id="continue-name" class="continue-name">—</span>
+          </div>
+          <span class="continue-arrow">Resume →</span>
+        </button>
+
+        <div class="stat-strip">
+          <div class="stat">
+            <span id="stat-solved" class="stat-num">0</span>
+            <span class="stat-label">Solved</span>
+          </div>
+          <div class="stat">
+            <span id="stat-total" class="stat-num">0</span>
+            <span class="stat-label">Puzzles</span>
+          </div>
+          <div class="stat">
+            <span id="stat-categories" class="stat-num">0</span>
+            <span class="stat-label">Categories</span>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-heading">Categories</h2>
+      <div id="category-grid" class="category-grid" aria-live="polite"></div>
+    </div>
+  </section>
+
+  <!-- LEVEL SELECT SCREEN -->
+  <section id="screen-levels" class="screen">
+    <header class="app-header">
+      <button class="btn-icon" id="btn-back-to-categories" aria-label="Back to categories">←</button>
+      <h2 id="level-screen-title" class="app-title">Category</h2>
+      <span class="header-spacer"></span>
+    </header>
+    <div id="level-grid" class="level-grid"></div>
+  </section>
+
+  <!-- PUZZLE SCREEN -->
+  <section id="screen-puzzle" class="screen">
+    <header class="app-header puzzle-header">
+      <button class="btn-icon" id="btn-back-to-levels" aria-label="Back to levels">←</button>
+      <div class="hud">
+        <span id="hud-timer" class="hud-pill">00:00</span>
+        <span id="hud-moves" class="hud-pill">Moves: 0</span>
+      </div>
+      <button class="btn-icon" id="btn-hint" aria-label="Show hint" title="Hint (score penalty)">💡</button>
+    </header>
+
+    <div id="puzzle-board-wrapper">
+      <div id="puzzle-board" role="group" aria-label="Puzzle board"></div>
+      <div id="hint-overlay" class="hint-overlay" hidden></div>
+    </div>
+
+    <div class="puzzle-controls">
+      <button id="btn-restart" class="btn-secondary">🔄 Restart</button>
+    </div>
+  </section>
+
+  <!-- SOLVED IMAGE REVEAL SCREEN -->
+  <section id="screen-image-reveal" class="screen">
+    <div class="reveal-wrap">
+      <div class="reveal-badge">🎉 Solved!</div>
+      <div id="reveal-image" class="reveal-image"></div>
+      <button id="btn-image-next" class="btn-primary reveal-next">Next →</button>
+    </div>
+  </section>
+
+  <!-- COMPLETION SCREEN -->
+  <section id="screen-completion" class="screen">
+    <div class="completion-card">
+      <h2 id="completion-title">🎉 Solved!</h2>
+      <p id="completion-stats" class="completion-stats"></p>
+      <div class="completion-actions">
+        <button id="btn-replay" class="btn-secondary">Replay</button>
+        <button id="btn-next-level" class="btn-primary">Next Level →</button>
+      </div>
+      <button id="btn-to-levels" class="btn-link">Back to level select</button>
+    </div>
+  </section>
+
+  <!-- CATEGORY COMPLETE SCREEN -->
+  <section id="screen-category-complete" class="screen">
+    <div class="completion-card">
+      <h2>🏆 Category Complete!</h2>
+      <p class="completion-stats">You solved every puzzle in this category. Amazing work!</p>
+      <div class="completion-actions">
+        <button id="btn-cc-categories" class="btn-primary">Choose Another Category</button>
+      </div>
+    </div>
+  </section>
+
+  <div id="toast" class="toast" role="alert" aria-live="assertive"></div>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/storage.js"></script>
+<script src="js/levels.js"></script>
+<script src="js/puzzle.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
