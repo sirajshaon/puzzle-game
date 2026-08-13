@@ -6,10 +6,7 @@
       "thumbnail": "images/Nature/01.jpg",
       "images": [
         "images/Nature/01.jpg",
-        "images/Nature/02.jpg",
         "images/Nature/03.jpg",
-        "images/Nature/04.jpg",
-        "images/Nature/05.jpg",
         "images/Nature/09.jpg"
       ]
     },
@@ -44,8 +41,7 @@
         "images/Mostofa/02.jpg",
         "images/Mostofa/03.jpg",
         "images/Mostofa/04.jpg",
-        "images/Mostofa/05.jpg",
-        "images/Mostofa/06.jpg"
+        "images/Mostofa/05.jpg"
       ]
     },{
       "id": "Omar",
@@ -54,10 +50,7 @@
       "images": [
         "images/Omar/01.jpg",
         "images/Omar/02.jpg",
-        "images/Omar/03.jpg",
-        "images/Omar/04.jpg",
-        "images/Omar/05.jpg",
-        "images/Omar/06.jpg"
+        "images/Omar/05.jpg"
       ]
     },{
       "id": "Rawha",
@@ -68,8 +61,7 @@
         "images/Rawha/02.jpg",
         "images/Rawha/03.jpg",
         "images/Rawha/04.jpg",
-        "images/Rawha/05.jpg",
-        "images/Rawha/06.jpg"
+        "images/Rawha/05.jpg"
       ]
     },{
       "id": "Saad",
@@ -80,8 +72,7 @@
         "images/Saad/02.jpg",
         "images/Saad/03.jpg",
         "images/Saad/04.jpg",
-        "images/Saad/05.jpg",
-        "images/Saad/06.jpg"
+        "images/Saad/05.jpg"
       ]
     },{
       "id": "Sami",
@@ -113,11 +104,6 @@
       "name": "Talha",
       "thumbnail": "images/Talha/06.jpg",
       "images": [
-        "images/Talha/01.jpg",
-        "images/Talha/02.jpg",
-        "images/Talha/03.jpg",
-        "images/Talha/04.jpg",
-        "images/Talha/05.jpg",
         "images/Talha/06.jpg"
       ]
     },{
@@ -129,8 +115,7 @@
         "images/Wajih/02.jpg",
         "images/Wajih/03.jpg",
         "images/Wajih/04.jpg",
-        "images/Wajih/05.jpg",
-        "images/Wajih/06.jpg"
+        "images/Wajih/05.jpg"
       ]
     },{
       "id": "Yousuf",
@@ -141,8 +126,7 @@
         "images/Yousuf/02.jpg",
         "images/Yousuf/03.jpg",
         "images/Yousuf/04.jpg",
-        "images/Yousuf/05.jpg",
-        "images/Yousuf/06.jpg"
+        "images/Yousuf/05.jpg"
       ]
     }
 
